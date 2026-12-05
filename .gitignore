@@ -14,10 +14,10 @@ target/
 .sts4-cache
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
-*.ipr
+*.ipr+
 
 ### NetBeans ###
 /nbproject/private/
@@ -31,3 +31,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Local run configurations
+.run/
