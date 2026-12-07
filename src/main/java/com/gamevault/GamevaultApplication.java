@@ -1,5 +1,6 @@
 package com.gamevault;
 
+import com.gamevault.model.Game;
 import com.gamevault.services.JsonWorker;
 import com.gamevault.services.RequestApi;
 import org.springframework.boot.CommandLineRunner;
@@ -25,7 +26,7 @@ public class GamevaultApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		var jsonWorker = new JsonWorker(objectMapper);
-		var object = jsonWorker.fromJson(requestApi.requestData("god+of+war"));
-		System.out.println(object);
+		var object = jsonWorker.fromJson(requestApi.requestData("hollow+knight"));
+		var gameTest = new Game(object);
 	}
 }
