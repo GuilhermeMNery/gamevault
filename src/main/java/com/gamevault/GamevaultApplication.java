@@ -12,13 +12,12 @@ import tools.jackson.databind.ObjectMapper;
 public class GamevaultApplication implements CommandLineRunner {
 	private final RequestApi requestApi;
 	private final ObjectMapper objectMapper;
-    // final JsonDessializer jsonDessializer;
 
 	public GamevaultApplication(RequestApi requestApi,  ObjectMapper objectMapper) {
 		this.requestApi = requestApi;
-       // this.jsonDessializer = jsonDessializer;
         this.objectMapper = objectMapper;
     }
+
 	public static void main(String[] args) {
 		SpringApplication.run(GamevaultApplication.class, args);
 	}
@@ -27,6 +26,7 @@ public class GamevaultApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		var jsonWorker = new JsonWorker(objectMapper);
 		var object = jsonWorker.fromJson(requestApi.requestData("hollow+knight"));
-		var gameTest = new Game(object);
+		var gameTest = new Game(object.getFirst());
+		gameTest.getPlatforms().forEach(System.out::println);
 	}
 }

@@ -23,7 +23,9 @@ public class RequestApi {
                 request,
                 HttpResponse.BodyHandlers.ofString()
         );
-
-        return response.body();
+        if (response.statusCode() == 200) {
+            return response.body();
+        }
+        return "";
     }
 }

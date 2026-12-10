@@ -1,13 +1,14 @@
 package com.gamevault.model;
 
+import com.gamevault.api.RawgEntitiesPlatform;
 import com.gamevault.api.RawgGameDTO;
-import com.gamevault.api.RawgGenreDTO;
 
+import java.util.List;
 import java.util.Set;
 
 public class Game {
     private String name;
-    private Set<Platforms> platforms;
+    private List<RawgEntitiesPlatform> platforms;
     private int metacritic;
     private Double rating;
     private Set<Genre> genres;
@@ -23,9 +24,29 @@ public class Game {
                 '}';
     }
 
+    public Double getRating() {
+        return rating;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public List<RawgEntitiesPlatform> getPlatforms() {
+        return platforms;
+    }
+
+    public int getMetacritic() {
+        return metacritic;
+    }
+
+    public Set<Genre> getGenres() {
+        return genres;
+    }
+
     public Game(RawgGameDTO rawgGameDTO) {
         this.name = rawgGameDTO.name();
-        this.platforms = rawgGameDTO.platforms();
+
         this.genres = rawgGameDTO.DtoToGenre(rawgGameDTO.genres());
         if (rawgGameDTO.metacritic() == null) {
             this.metacritic = 0;
@@ -36,6 +57,11 @@ public class Game {
             this.rating = 0.0;
         } else  {
             this.rating = rawgGameDTO.rating();
+        }
+        if (rawgGameDTO.platforms() == null) {
+            this.platforms = List.of();
+        } else {
+            this.platforms = rawgGameDTO.platforms();
         }
 
     }
